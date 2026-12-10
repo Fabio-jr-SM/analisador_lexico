@@ -1,30 +1,31 @@
-# Analisador semântico da linguagem proposta
+# Compilador da linguagem proposta
 
-Projeto Maven em Java 17 para análise léxica, sintática e semântica da linguagem proposta. A estrutura entregue é organizada como um único projeto Maven; o diretório legado `analisador_sintatico` foi removido.
+Projeto Maven Java 17 com o processo completo:
 
-## Regras semânticas implementadas
+`arquivo .lg -> analisador lexico -> analisador sintatico/semantico -> gerador de Python`
 
-- declaração única de variáveis, campos, registros e métodos;
-- resolução de identificadores em escopos aninhados;
-- tipos `int`, `float`, `String`, `boolean`, `void`, registros e vetores;
-- compatibilidade de atribuições e inicializações (`int` pode promover para `float`);
-- operadores aritméticos, relacionais e lógicos;
-- índice inteiro e acesso a campos de `record`;
-- chamadas de método com quantidade e tipos de argumentos;
-- `return` compatível com o tipo do método;
-- condição de `if`/`while`, tipos de `for`, `new` e incremento.
+O programa valida tokens, sintaxe, escopos, tipos, registros, vetores, metodos, chamadas e retornos. Somente quando todas as fases terminam sem erro ele grava o codigo Python.
 
 ## Compilar e executar
 
 ```text
 mvn clean package
-java -jar target/analisador-semantico-1.0.0.jar exemplos/RegistroAlunos.lg
+java -jar target/analisador-gerador-1.0.0.jar exemplos/RegistroAlunos.lg
 ```
 
-O programa recebe exatamente um arquivo na linha de comando. Códigos: `0` válido, `1` uso/leitura, `2` léxico e `3` sintático/semântico.
+Por padrao, a saida e gravada ao lado da entrada com a extensao `.py`. Tambem e possivel informar o caminho da saida:
 
-O exemplo entregue está em [exemplos/RegistroAlunos.lg](exemplos/RegistroAlunos.lg).
+```text
+java -jar target/analisador-gerador-1.0.0.jar exemplos/RegistroAlunos.lg saida/RegistroAlunos.py
+```
 
-## Entrega limpa
+Saidas do programa:
 
-Antes de compactar, execute `mvn clean` para remover `target/`. Compacte a pasta do projeto sem incluir artefatos gerados.
+- `0`: todas as fases concluidas e codigo Python gerado;
+- `1`: erro de uso ou leitura/escrita;
+- `2`: erro lexico;
+- `3`: erro sintatico ou semantico.
+
+O exemplo entregue esta em [exemplos/RegistroAlunos.lg](exemplos/RegistroAlunos.lg). Ao executa-lo, o compilador produz `exemplos/RegistroAlunos.py`.
+
+Antes de compactar a entrega, execute `mvn clean` para remover `target/`.

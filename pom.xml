@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>br.edu.analisador</groupId>
-    <artifactId>analisador-semantico</artifactId>
+    <artifactId>analisador-gerador</artifactId>
     <version>1.0.0</version>
     <name>Analisador léxico da linguagem proposta</name>
 
