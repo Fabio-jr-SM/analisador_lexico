@@ -1,0 +1,36 @@
+program RegistroAlunos {
+    record Aluno {
+        int id;
+        String nome;
+        float[] notas;
+        float media;
+    }
+
+    int g_totalOperacoes;
+    int QTD_NOTAS;
+
+    float calcularMedia(float[] notas, int qtd) {
+        float soma;
+        int i;
+        soma = 0.0; 
+        for (i = 0; i < qtd; i++) {
+            soma = soma + notas[i];
+        }
+        return soma / qtd;
+    }
+
+    void atualizarMedia(ref Aluno a) {
+        a.media = calcularMedia(a.notas, QTD_NOTAS);
+        g_totalOperacoes++;
+    }
+
+    void main() {
+        int i;
+        QTD_NOTAS = 3;
+        Aluno[] turma = new Aluno[3];
+        print("Registro de alunos");
+        for (i = 0; i < QTD_NOTAS; i++) {
+            print(turma[i].nome);
+        }
+    }
+}

@@ -1,0 +1,114 @@
+program RegistroAlunos {
+
+    // 1. DEFINIÇÃO DE REGISTRO (STRUCT)
+    record Aluno {
+        int id;
+        String nome;
+        float[] notas;   // Vetor como membro do record
+        float media;
+    }
+
+    // 2. DECLARAÇÃO DE VARIÁVEIS GLOBAIS (dentro de program, fora de qualquer método)
+    int g_totalOperacoes;
+    int MAX_ALUNOS;
+    int QTD_NOTAS;
+
+    //------------------------------------------------------------------
+    // 3. MÉTODO COM RETORNO (float)
+    // 4. PASSAGEM DE PARÂMETROS POR VALOR (padrão, sem 'ref')
+    //------------------------------------------------------------------
+    float calcularMedia(float[] notas, int qtd) {
+        // 5. DECLARAÇÃO DE VARIÁVEIS LOCAIS DO MÓDULO
+        float soma;
+        int i;
+
+        soma = 0.0;
+
+        for (i = 0; i < qtd; i++) {
+            soma = soma + notas[i];
+        }
+
+        g_totalOperacoes++;      // Incrementa variável global
+        return soma / qtd;       // Retorna um valor float
+    }
+
+    //------------------------------------------------------------------
+    // 6. MÉTODO SEM RETORNO (void)
+    // 7. PASSAGEM DE PARÂMETRO POR REFERÊNCIA (palavra-chave 'ref')
+    //------------------------------------------------------------------
+    void atualizarMedia(ref Aluno a) {
+        // Modifica o campo 'media' diretamente no objeto original
+        a.media = calcularMedia(a.notas, QTD_NOTAS);
+        g_totalOperacoes++;
+    }
+
+    //------------------------------------------------------------------
+    // 6. MÉTODO SEM RETORNO (void)
+    // 4. PASSAGEM DE PARÂMETRO POR VALOR (cópia do registro)
+    //------------------------------------------------------------------
+    void exibirAluno(Aluno a) {
+        // 5. DECLARAÇÃO DE VARIÁVEL LOCAL
+        int i;
+
+        print("");
+        print("ID: " + a.id + " | Nome: " + a.nome);
+        print("Notas: ");
+        for (i = 0; i < QTD_NOTAS; i++) {
+            print(a.notas[i] + " ");        // 8. USO DE VETOR
+        }
+        print("Média: " + a.media);
+
+        g_totalOperacoes++;
+    }
+
+    //------------------------------------------------------------------
+    // Inicializa um aluno (método auxiliar sem retorno, por referência)
+    //------------------------------------------------------------------
+    void inicializarAluno(ref Aluno a, int id, String nome,
+                          float n1, float n2, float n3) {
+        a.id = id;
+        a.nome = nome;
+        a.notas = new float[3];
+        a.notas[0] = n1;
+        a.notas[1] = n2;
+        a.notas[2] = n3;
+        a.media = 0.0;
+    }
+
+    //------------------------------------------------------------------
+    // MÓDULO PRINCIPAL
+    //------------------------------------------------------------------
+    void main() {
+        // 5. DECLARAÇÃO DE VARIÁVEIS LOCAIS NO MÓDULO MAIN
+        int i;
+
+        g_totalOperacoes = 0;
+        MAX_ALUNOS = 3;
+        QTD_NOTAS = 3;
+
+        // 8. VETOR DE REGISTROS
+        Aluno[] turma = new Aluno[3];
+
+        // Inicialização manual dos elementos do vetor de registros
+        inicializarAluno(turma[0], 101, "Ana Silva",   8.5, 7.0, 9.0);
+        inicializarAluno(turma[1], 102, "Bruno Costa", 6.0, 5.5, 7.0);
+        inicializarAluno(turma[2], 103, "Carla Souza", 9.5, 9.0, 10.0);
+
+        print("=== REGISTRO E PROCESSAMENTO DE ALUNOS ===");
+
+        // Passagem por REFERÊNCIA: o registro original é alterado
+        for (i = 0; i < MAX_ALUNOS; i++) {
+            atualizarMedia(turma[i]);
+        }
+
+        // Passagem por VALOR: apenas uma cópia é enviada
+        for (i = 0; i < MAX_ALUNOS; i++) {
+            exibirAluno(turma[i]);
+        }
+
+        // Exibição do valor final da variável global
+        print("");
+        print("===========================================");
+        print("Total de operações executadas no sistema (Global): " + g_totalOperacoes);
+    }
+}
